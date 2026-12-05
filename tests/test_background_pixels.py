@@ -257,8 +257,6 @@ def make_test_background(source: str) -> str:
         '      property bool __testLayerBVisible: frameBLayer.visible\n'
         '      Component.onCompleted: root.__testPanels = root.__testPanels.concat([panel])\n',
         'platform panel host')
-    source = replace_once(source, 'visible: !remapGuard.remapping && !root.suspended',
-        'visible: !root.suspended', 'panel visibility')
     for old, label in [
         ('      screen: modelData\n', 'panel screen property'),
         ('      anchors { top: true; bottom: true; left: true; right: true }\n', 'panel anchors'),
@@ -268,7 +266,6 @@ def make_test_background(source: str) -> str:
         ('      WlrLayershell.layer: WlrLayer.Background\n', 'layershell layer'),
         ('      WlrLayershell.keyboardFocus: WlrKeyboardFocus.None\n', 'layershell focus'),
         ('      exclusionMode: ExclusionMode.Ignore\n', 'panel exclusion mode'),
-        ('      ScreenMoveRemap {\n        id: remapGuard\n        window: panel\n      }\n', 'screen remap helper'),
     ]:
         if old not in source:
             raise RuntimeError(f'missing platform host block: {label}')

@@ -118,7 +118,7 @@ test('theme transition renderers retain durable paths, not expiring snapshots', 
 });
 test('OWE can suspend/resume surfaces and media', () => {
   assert.ok(background.includes('function setSuspended(value: string)'), 'OWE IPC method missing');
-  assert.ok(background.includes('visible: !remapGuard.remapping && !root.suspended'), 'surface ignores suspension');
+  assert.ok(background.includes('visible: !root.suspended'), 'surface ignores suspension');
   assert.ok(background.includes('playing: !root.suspended && frameALayer.visible'), 'media ignores suspension');
 });
 test('wake UI does not promise unavailable authentication-service access', () => {
