@@ -153,8 +153,11 @@ bind = SUPER SHIFT, W, exec, omarchy-shell -q background next
 
 ## Compatibility
 
-The compatibility update targets the installed Omarchy **4.5.0-3**, Quickshell
-**0.3.2**, and Qt **6.12** APIs. IPC uses Omarchy's `ShellIpc` registration so
+The compatibility update targets the installed Omarchy **4.6.0**, Quickshell
+**0.3.2**, and Qt **6.12** APIs. Omarchy 4.6 removed the `ScreenMoveRemap`
+helper that used to gate background surfaces during monitor moves, so the
+background keeps its panels visible across moves as the stock background now
+does. IPC uses Omarchy's `ShellIpc` registration so
 both the shell socket and Quickshell clients can reach the handlers. Settings
 use the capability-scoped `updateEntryInline` API, preserve other entry fields,
 and report rejected writes instead of silently queuing a subprocess. The manifest
